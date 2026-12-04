@@ -1,5 +1,6 @@
 package cl.paolicias.reservas.controller;
 
+import cl.paolicias.reservas.dto.AgendaItem;
 import cl.paolicias.reservas.dto.EstadoRequest;
 import cl.paolicias.reservas.dto.ReservaRequest;
 import cl.paolicias.reservas.entities.Reserva;
@@ -39,6 +40,11 @@ public class ReservaController {
     @GetMapping("/todas")
     public List<Reserva> listarTodas() {
         return service.listarTodas();
+    }
+
+    @GetMapping("/agenda")
+    public List<AgendaItem> agenda() {
+        return service.agenda();
     }
 
     @GetMapping("/salud")

@@ -2,6 +2,7 @@ package cl.paolicias.reservas.services;
 
 import cl.paolicias.reservas.client.CatalogoClient;
 import cl.paolicias.reservas.client.ProductoInfo;
+import cl.paolicias.reservas.dto.AgendaItem;
 import cl.paolicias.reservas.dto.ReservaRequest;
 import cl.paolicias.reservas.entities.EstadoReserva;
 import cl.paolicias.reservas.entities.Reserva;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.Comparator;
 
 @Service
 @RequiredArgsConstructor
@@ -130,5 +132,24 @@ public class ReservaServiceImpl implements ReservaService {
 
     private ResponseStatusException error(String mensaje) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, mensaje);
+    }
+
+    private static final List<String> ORDEN_HORARIO = List.of("Mañana", "Tarde", "Noche");
+
+    @Override
+    public List<AgendaItem> agenda() {
+        LocalDate hoy = LocalDate.now(ZoneId.of("America/Santiago"));
+        return repository.findByEstadoAndFechaGreaterThanEqual(EstadoReserva.CONFIRMADA, hoy)
+                .stream()
+                .sorted(Comparator.comparing(Reserva::getFecha)
+                        .thenComparingInt(r -> ORDEN_HORARIO.indexOf(r.getHorario())))
+                .map(r -> new AgendaItem(
+                        r.getId(),
+                        r.getFecha(),
+                        r.getHorario(),
+                        r.getProductoNombre(),
+                        r.getAsistentes(),
+                        r.getObservaciones()))
+                .toList();
     }
 }
