@@ -1,7 +1,8 @@
 package cl.paolicias.auth.config;
 
-import cl.paolicias.auth.entities.Administrador;
-import cl.paolicias.auth.repository.AdminRepository;
+import cl.paolicias.auth.entities.Rol;
+import cl.paolicias.auth.entities.Usuario;
+import cl.paolicias.auth.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
-    private final AdminRepository repository;
+    private final UsuarioRepository repository;
     private final PasswordEncoder passwordEncoder;
 
     @Value("${app.admin.email}")
@@ -27,8 +28,8 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         String correo = email.trim().toLowerCase();
-        if (repository.findByEmail(correo).isEmpty()) {
-            repository.save(new Administrador(null, correo, passwordEncoder.encode(password), nombre));
+        if (!repository.existsByEmail(correo)) {
+            repository.save(new Usuario(correo, passwordEncoder.encode(password), nombre, Rol.ADMIN));
         }
     }
 }
