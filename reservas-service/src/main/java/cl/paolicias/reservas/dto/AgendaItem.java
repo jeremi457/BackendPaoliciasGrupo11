@@ -1,4 +1,12 @@
 package cl.paolicias.reservas.dto;
 
-public class AgendaItem {
+import java.time.LocalDate;
+
+public record AgendaItem(
+        Long id,
+        LocalDate fecha,
+        String horario,
+        String productoNombre,
+        Integer asistentes,
+        String observaciones) {
 }

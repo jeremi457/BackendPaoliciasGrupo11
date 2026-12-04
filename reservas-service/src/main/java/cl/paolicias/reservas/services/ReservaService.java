@@ -1,5 +1,6 @@
 package cl.paolicias.reservas.services;
 
+import cl.paolicias.reservas.dto.AgendaItem;
 import cl.paolicias.reservas.dto.ReservaRequest;
 import cl.paolicias.reservas.entities.EstadoReserva;
 import cl.paolicias.reservas.entities.Reserva;
@@ -16,4 +17,6 @@ public interface ReservaService {
     Reserva obtener(Long id);
 
     Reserva cambiarEstado(Long id, String claveInterna, EstadoReserva estado);
+
+    List<AgendaItem> agenda();
 }
