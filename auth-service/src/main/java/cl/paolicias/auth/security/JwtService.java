@@ -7,6 +7,7 @@ import java.util.Date;
 import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import io.jsonwebtoken.Claims;
 
 @Component
 public class JwtService {
@@ -29,5 +30,13 @@ public class JwtService {
                 .expiration(new Date(ahora.getTime() + expiracionMs))
                 .signWith(clave)
                 .compact();
+    }
+
+    public Claims verificar(String token) {
+        return Jwts.parser()
+                .verifyWith(clave)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 }

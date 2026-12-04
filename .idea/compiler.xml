@@ -2,14 +2,14 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile name="Annotation profile for pagos-service" enabled="true">
+      <profile name="Annotation profile for catalogo-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
-        <module name="pagos-service" />
+        <module name="catalogo-service" />
       </profile>
       <profile name="Annotation profile for reservas-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -21,12 +21,14 @@
         </processorPath>
         <module name="reservas-service" />
         <module name="auth-service" />
+        <module name="pagos-service" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="auth-service" options="-parameters" />
+      <module name="catalogo-service" options="-parameters" />
       <module name="pagos-service" options="-parameters" />
       <module name="reservas-service" options="-parameters" />
     </option>
